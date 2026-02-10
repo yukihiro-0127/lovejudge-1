@@ -58,15 +58,19 @@ export const useStore = create<AppState>((set, get) => ({
   theme: 'light',
   setLang: (lang) => {
     set({ lang })
-    db.saveSettings({ lang, theme: get().theme })
+    db.saveSettings({ lang, theme: get().theme }).catch(console.error)
   },
   setTheme: (theme) => {
     set({ theme })
-    db.saveSettings({ lang: get().lang, theme })
+    db.saveSettings({ lang: get().lang, theme }).catch(console.error)
   },
   loadSettings: async () => {
-    const s = await db.getSettings()
-    set({ lang: s.lang, theme: s.theme })
+    try {
+      const s = await db.getSettings()
+      set({ lang: s.lang, theme: s.theme })
+    } catch (err) {
+      console.error('Failed to load settings, using defaults:', err)
+    }
   },
 
   // Quiz
@@ -159,8 +163,12 @@ export const useStore = create<AppState>((set, get) => ({
   // Sessions
   sessions: [],
   loadSessions: async () => {
-    const sessions = await db.getAllSessions()
-    set({ sessions })
+    try {
+      const sessions = await db.getAllSessions()
+      set({ sessions })
+    } catch (err) {
+      console.error('Failed to load sessions:', err)
+    }
   },
   deleteSessionById: async (id) => {
     await db.deleteSession(id)
@@ -180,8 +188,12 @@ export const useStore = create<AppState>((set, get) => ({
   // People
   people: [],
   loadPeople: async () => {
-    const people = await db.getAllPeople()
-    set({ people })
+    try {
+      const people = await db.getAllPeople()
+      set({ people })
+    } catch (err) {
+      console.error('Failed to load people:', err)
+    }
   },
   addPerson: async (nickname, tags) => {
     const person: Person = {
@@ -210,8 +222,12 @@ export const useStore = create<AppState>((set, get) => ({
   // Relationships
   relationships: [],
   loadRelationships: async () => {
-    const relationships = await db.getAllRelationships()
-    set({ relationships })
+    try {
+      const relationships = await db.getAllRelationships()
+      set({ relationships })
+    } catch (err) {
+      console.error('Failed to load relationships:', err)
+    }
   },
   addRelationship: async (rel) => {
     const full: RelationshipLog = { ...rel, id: generateId() }

@@ -18,7 +18,9 @@ function App() {
   const location = useLocation()
 
   useEffect(() => {
-    loadSettings()
+    loadSettings().catch((err) => {
+      console.error('Failed to load settings:', err)
+    })
   }, [loadSettings])
 
   useEffect(() => {

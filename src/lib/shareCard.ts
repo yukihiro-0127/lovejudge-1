@@ -22,7 +22,11 @@ export function generateShareCard(
   // Card border
   ctx.strokeStyle = loveType.color
   ctx.lineWidth = 4
-  ctx.roundRect(10, 10, 580, 380, 20)
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(10, 10, 580, 380, 20)
+  } else {
+    ctx.rect(10, 10, 580, 380)
+  }
   ctx.stroke()
 
   // Emoji
